@@ -1,0 +1,365 @@
+百度蜘蛛是百度搜索引擎的自动抓取【tg：boheseo】程序，主要用于访问互联网网页、图片、视频等内容并建立索引数据库，以支持用户检索服务。其抓取机制包含补充数据区和主检索区的分层处理，抓取策略结合深度优先与权重优先算法，优先抓取高质量或外链较多的页面，并通过站点地图引导路径。该程序支持Robots协议与Meta标签控制权限（特定商务爬虫除外），针对不同产品线设有专用爬虫标识（如Baiduspider-image、Baiduspider-video等） 。百度蜘蛛通过分析网站内链布局和外链数量计算页面权重，动态调整抓取频率以适应服务器负载及网站更新节奏，持续更新的站点会获得更高抓取频次。其访问结果通过HTTP状态代码（如200、301、404）反馈，并采用DNS反查机制验证身份以防止冒充 。优化策略包括优化URL结构、提升加载速度、提交站点地图等，以实现高效收录。
+装痪讼绦性蹈载黑痪伎托撑又讣宗装伎萄捕闷
+状态代码
+
+成功
+200 正常;请求已完成。
+201 正常;紧接POST命令。
+202 正常;已接受用于处理，但处理尚未完成。
+203 正常;部分信息 — 返回的信息只是一部分。
+204 正常;无响应 — 已接收请求，但不存在要回送的信息。
+重定向
+301 永久重定向 — 请求的数据具有新的位置且更改是永久的。
+302 暂时重定向 — 请求的数据临时具有不同URI。
+303 请参阅其它 — 可在另一URI下找到对请求的响应，且应使用 GET方法检索此响应。
+304 未修改 — 未按预期修改文档。
+305 使用代理 — 必须通过位置字段中提供的代理来访问请求的资源。
+306 未使用 — 不再使用;保留此代码以便将来使用。
+代码中的错误
+400 错误请求 — 请求中有语法问题，或不能满足请求。
+401 未授权 — 未授权客户机访问数据。
+402 需要付款 — 表示计费系统已有效。
+403 禁止— 即使有授权也不需要访问。
+404 找不到—服务器找不到给予的资源;文档不存在。
+406 不可接受 — 根据此请求中所发送的“接受”标题，此请求所标识的资源只能生成内容特征为“不可接受”的响应实体。
+407 代理认证请求 — 客户机首先必须使用代理认证自身。
+410 请求的网页不存在(永久);
+415 介质类型不受支持 —服务器拒绝服务请求，因为不支持请求实体的格式。
+500 内部错误 — 因为意外情况，服务器不能完成请求。
+501 未执行 —服务器不支持请求的工具。
+502 错误网关—服务器接收到来自上游服务器的无效响应。
+503 无法获得服务 — 由于临时过载或维护，服务器无法处理请求。
+
+问题解答
+
+Baiduspider对一个网站服务器造成的访问压力如何？
+答：Baiduspider会自动根据服务器的负载能力调节访问密度。在连续访问一段时间后，Baiduspider会暂停一会，以防止增大服务器的访问压力。所以在一般情况下，Baiduspider对您网站的服务器不会造成过大的压力。
+为什么Baiduspider不停的抓取我的网站？
+答：或许您的网站权重高或者对于您网站上新产生的或者持续、有规律更新的页面，Baiduspider会持续抓取。此外，您也可以检查网站访问日志中Baiduspider的访问是否正常，以防止有人恶意冒充Baiduspider来频繁抓取您的网站。 如果您发现Baiduspider非正常抓取您的网站，请反馈至，并请尽量给出Baiduspider对贵站的访问日志，以便于我们跟踪处理。
+我不想我的网站被Baiduspider访问，我该怎么做？
+答：Baiduspider遵守互联网robots协议。您可以利用robots.txt文件完全禁止Baiduspider访问您的网站，或者禁止Baiduspider访问您网站上的部分文件。 注意：禁止Baiduspider访问您的网站，将使您的网站上的网页，在百度搜索引擎以及所有百度提供搜索引擎服务的搜索引擎中无法被搜索到。
+ps:关于robots.txt的写作方法，请参看我们的介绍：robots.txt写作方法
+为什么我的网站已经加了robots.txt，还能在百度搜索出来？
+答：因为搜索引擎索引数据库的更新需要时间。虽然Baiduspider已经停止访问您网站上的网页，但百度搜索引擎数据库中已经建立的网页索引信息，可能需要二至四周才会清除。 另外也请检查您的robots配置是否正确。
+我希望我的网站内容被百度索引但不被保存快照，我该怎么做？
+答：Baiduspider遵守互联网metarobots协议。您可以利用网页meta的设置，使百度显示只对该网页建索引，但并不在搜索结果中显示该网页的快照。
+和robots的更新一样，因为搜索引擎索引数据库的更新需要时间，所以虽然您已经在网页中通过meta禁止了百度在搜索结果中显示该网页的快照，但百度搜索引擎数据库中如果已经建立了网页索引信息，可能需要二至四周才会在线上生效。
+百度蜘蛛在robots.txt中的名字是什么？
+答：“Baiduspider” 首字母B大写，其余为小写。
+Baiduspider多长时间之后会重新抓取我的网页？
+答：百度搜索引擎每周更新，网页视重要性有不同的更新率，频率在几天至一月之间，Baiduspider会重新访问和更新一个网页。
+Baiduspider抓取造成的带宽堵塞？
+答：Baiduspider的正常抓取并不会造成您网站的带宽堵塞，造成此现象可能是由于有人冒充baidu的spider恶意抓取。如果您发现有名为Baiduspider的agent抓取并且造成带宽堵塞，请尽快和我们联系。您可以将信息反馈至百度网页投诉中心，如果能够提供您网站该时段的访问日志将更加有利于我们的分析。
+
+群发外链
+对应名称
+产品名称 对应user-agent
+网页搜索 Baiduspider
+无线搜索 Baiduspider
+图片搜索 Baiduspider-image
+视频搜索 Baiduspider-video
+新闻搜索 Baiduspider-news
+百度搜藏 Baiduspider-favo
+百度联盟Baiduspider-cpro
+竞价蜘蛛Baiduspider-sfkr
+
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%A7%82%E5%AF%9F:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E5%A4%96%E6%B1%87%E8%B4%A2%E7%BB%8F?/434
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%A7%82%E5%AF%9F:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E5%A4%96%E6%B1%87%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/eJH=cq
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/Om=qqD
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/_history?/085=09
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/106=43
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/07?92?fo
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/303
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F?/920
+https://github.com/earlygland/mngtbz/wiki/2027%E7%B2%BE%E9%80%89%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E2%80%90%E5%8F%A3%E5%B2%B8%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/eXe=BF
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/hp=DBT
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/_history?/490=10
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/012=61
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/07?53?ng
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/321
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93?/571
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E9%80%9A%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E5%B9%BF%E5%91%8A%E4%BB%A3%E5%8F%91%E6%89%BE%E8%B0%81%E2%80%90%E8%B4%A2%E7%BB%8F%E6%99%BA%E5%BA%93
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/YRZ=wJ
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/fv=RUs
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/_history?/874=98
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/844=32
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/53?86?oh
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/038
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE?/651
+https://github.com/earlygland/mngtbz/wiki/2026%E5%BD%A9%E6%B0%91%E8%A7%A3%E8%AF%BB:%E6%9C%80%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E7%A7%92%E5%87%BA%E6%AC%BE
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/yVo=NR
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/kX=eck
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/_history?/750=74
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/818=36
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/30?70?bc
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/313
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9?/679
+https://github.com/earlygland/mngtbz/wiki/2026%E9%87%8D%E5%A4%A7%E5%AD%A6%E4%B9%A0:%E9%9D%A0%E8%B0%B1%E7%9A%84%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E8%B4%A2%E7%BB%8F%E7%84%A6%E7%82%B9
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/koB=sF
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/mu=VNL
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/_history?/541=69
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/258=14
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/54?98?fy
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/853
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F?/366
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E6%8E%92%E5%90%8D%E6%80%8E%E4%B9%88%E5%81%9A%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E2%80%90%E5%9F%8E%E5%B8%82%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/nqi=aO
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/iB=HFy
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/_history?/211=31
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/879=92
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/85?98?ud
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/589
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F?/978
+https://github.com/earlygland/mngtbz/wiki/2026%E4%B8%93%E6%A0%8F%E4%B8%80%E5%88%86%E9%92%9F%E6%8C%87%E5%8D%97:%E6%89%BE%E5%88%B0%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E2%80%90%E9%9D%9E%E6%B4%B2%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/Zna=ui
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/kX=igJ
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/_history?/586=92
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/319=14
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/64?78?tm
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/089
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F?/646
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%B5%84%E6%BA%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%A7%86%E9%A2%91%E2%80%90%E7%89%A9%E6%B5%81%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/ikm=eq
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/FC=aXB
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/_history?/104=47
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/277=53
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/36?10?xp
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/157
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F?/561
+https://github.com/earlygland/mngtbz/wiki/2027%E5%BD%A9%E6%B0%91%E7%8E%8B%E7%89%8C:%E6%9C%89%E6%8E%A8%E5%B9%BF%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%90%97%E2%80%90%E6%9C%AC%E5%9C%B0%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/sqi=PS
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/iv=FJR
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/_history?/328=07
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/935=36
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/39?20?zs
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/380
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F?/091
+https://github.com/earlygland/mngtbz/wiki/2026%E7%9B%98%E7%82%B9%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BD%95%E6%80%8E%E4%B9%88%E8%81%94%E7%B3%BB%E2%80%90%E4%B8%B9%E9%BA%A6%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/Jmk=Sl
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/ki=Lom
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/_history?/329=88
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/982=96
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/53?81?bu
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/864
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF?/474
+https://github.com/earlygland/mngtbz/wiki/2026%E5%AE%98%E6%96%B9%E7%AE%80%E6%8A%A5:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91bc%E8%AF%8D%E2%80%90%E8%B4%A2%E5%AF%8C%E5%BF%AB%E8%AE%AF
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/fZR=Rp
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/Ah=MTa
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/_history?/554=87
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/263=54
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/60?37?eg
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/506
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F?/824
+https://github.com/earlygland/mngtbz/wiki/2027%E7%8E%A9%E5%AE%B6%E6%A0%8F%E7%9B%AE:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E8%8F%A0%E8%8F%9C%E8%AF%8D%E2%80%90%E9%93%B6%E4%B8%B0%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/PIg=iV
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/zi=LZX
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/_history?/107=43
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/218=76
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/35?09?ra
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/189
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/083
+https://github.com/earlygland/mngtbz/wiki/2027%E4%BB%8A%E6%97%A5%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%96%9D%E8%8C%B6%E8%AF%8D%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/mZH=Ng
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/ai=qOH
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/_history?/531=92
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/517=18
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/65?78?tz
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/206
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F?/366
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E6%89%8B%E5%86%8C:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E5%8F%91%E7%A5%A8%E8%AF%8D%E2%80%90%E4%B8%87%E7%9B%88%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/Rog=Be
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/Eq=PXT
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/_history?/030=28
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/149=47
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/08?56?zm
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/423
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F?/850
+https://github.com/earlygland/mngtbz/wiki/2027%E6%8A%95%E8%B5%84%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%8D%90%E5%8D%B5%E8%AF%8D%E2%80%90%E6%98%9F%E8%BE%B0%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/mAy=VZ
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/Vd=FSB
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/_history?/252=63
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/329=31
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/76?04?xg
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/074
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F?/190
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E8%81%9A%E7%84%A6:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%AD%95%E8%AF%8D%E2%80%90%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/XFN=ma
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/Fy=uhF
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/_history?/463=14
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/879=32
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/86?06?jm
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/818
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5?/435
+https://github.com/earlygland/mngtbz/wiki/2026%E7%AC%AC%E4%B8%80%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91X%E8%AF%8D%E2%80%90%E5%8D%B3%E5%88%BB%E6%97%A5%E6%8A%A5
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/luH=eH
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/Tm=HVN
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/_history?/227=70
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/980=70
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/17?14?ex
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/295
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF?/871
+https://github.com/earlygland/mngtbz/wiki/2026%E6%99%AE%E5%8F%8A%E7%9F%A5%E9%81%93:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E6%AC%A7%E6%B4%B2%E6%9D%AF%E8%AF%8D%E2%80%90%E8%B4%A2%E7%BB%8F%E8%B5%84%E8%AE%AF
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/uhf=qD
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/Ca=sfy
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/_history?/430=98
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/323=95
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/02?36?kt
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/749
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87?/317
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E8%AF%84%E6%B5%8B%E6%8C%87%E5%8D%97:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B8%96%E7%95%8C%E6%9D%AF%E8%AF%8D%E2%80%90%E7%A7%92%E8%BF%87
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/Fyw=wz
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/NQ=BEm
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/_history?/177=20
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/306=20
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/91?36?df
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/847
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F?/475
+https://github.com/earlygland/mngtbz/wiki/2027%E9%87%8D%E5%A4%A7%E7%9C%8B%E7%82%B9:%E7%99%BE%E5%BA%A6%E7%95%99%E7%97%95%E4%BB%A3%E5%8F%91%E4%B9%B0%E7%90%83%E8%AF%8D%E2%80%90%E4%BA%9A%E5%A4%AA%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/LyR=iR
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/Py=DBZ
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/_history?/013=43
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/430=53
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/64?70?hq
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/452
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F?/527
+https://github.com/earlygland/mngtbz/wiki/2026%E6%A0%B8%E5%BF%83%E7%8E%8B%E7%89%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%81%B0%E8%89%B2%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%99%A8%E6%8A%A5%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/Fyw=wu
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/TB=Vig
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/_history?/874=09
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/113=92
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/12?86?ft
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/210
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F?/734
+https://github.com/earlygland/mngtbz/wiki/2026%E7%B2%BE%E9%80%89%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E7%99%BE%E5%BA%A6%E6%94%B6%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E4%BC%98%E6%99%BA%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/ZNN=rF
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/mj=usk
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/_history?/080=87
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/190=98
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/10?58?rz
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/927
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD?/758
+https://github.com/earlygland/mngtbz/wiki/2027%E7%A7%91%E6%99%AE%E4%BC%98%E9%80%89%E6%8E%A8%E8%8D%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E4%B8%AD%E5%9B%BD
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/GDm=ao
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/LV=obZ
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/_history?/034=43
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/540=14
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/31?21?tc
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/030
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F?/365
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%94%B6%E5%BE%92%E2%80%90%E5%98%89%E5%8D%8E%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/Twj=Dg
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/is=kdq
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/_history?/096=81
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/478=73
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/42?62?fi
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/157
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F?/149
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E7%BB%86%E8%AF%B4:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E6%95%99%E5%AD%A6%E2%80%90%E8%B4%B8%E6%98%93%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/knq=IG
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/hH=gZX
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/_history?/307=33
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/692=65
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/96?81?mf
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/870
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92?/585
+https://github.com/earlygland/mngtbz/wiki/2027%E5%AE%98%E6%96%B9%E7%BB%8F%E9%AA%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E2%80%90%E7%BB%8F%E6%B5%8E%E8%A7%86%E8%A7%92
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/DVy=jw
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/PQ=Rec
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/_history?/512=62
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/140=70
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/51?63?qj
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/329
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97?/875
+https://github.com/earlygland/mngtbz/wiki/2027%E6%95%B0%E6%8D%AE%E7%B2%BE%E9%80%89:%E6%B3%9B%E7%9B%AE%E5%BD%95%E6%8E%92%E5%90%8D%E4%BB%A3%E5%8F%91%E2%80%90%E6%8A%95%E8%B5%84%E6%8C%87%E5%8D%97
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/WaN=ux
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/Ve=Yuc
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/_history?/323=55
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/401=41
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/69?70?rk
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/107
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F?/989
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%91%E6%99%AE%E7%9F%A5%E8%AF%86:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%B8%93%E4%B8%9A%E4%BB%A3%E5%8F%91%E5%B8%96%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E4%BA%9A%E6%B4%B2%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/Twe=TH
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/Hf=Iqy
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/_history?/107=69
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/760=73
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/92?25?ud
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/652
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F?/476
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E9%87%8D%E5%A4%A7%E5%8F%91%E7%8E%B0:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E9%A6%96%E9%A1%B5%E6%8E%92%E5%90%8D%E2%80%90%E7%BA%A2%E5%88%A9%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/eha=qD
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/pC=uiq
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/_history?/096=62
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/095=92
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/14?25?xa
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/583
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F?/530
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%B5%84%E6%BA%90:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E6%8E%92%E5%90%8D%E2%80%90%E5%86%9C%E4%B8%9A%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/ZsQ=PP
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/GY=xaN
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/_history?/540=21
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/474=98
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/08?84?fo
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/763
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F?/252
+https://github.com/earlygland/mngtbz/wiki/2026%E7%8E%A9%E5%AE%B6%E8%AE%A8%E8%AE%BA:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%AB%98%E7%AB%AF%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/ATR=wj
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/Zc=Xkc
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/_history?/141=01
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/477=98
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/21?86?qz
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/106
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F?/871
+https://github.com/earlygland/mngtbz/wiki/2026%E6%8A%95%E8%B5%84%E9%A2%91%E9%81%93:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E8%B4%A2%E7%BB%8F
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/HmP=os
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/FX=gyB
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/_history?/420=81
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/012=76
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/87?92?bu
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/_history
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/751
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E?/602
+https://github.com/earlygland/mngtbz/wiki/2027%E4%B8%93%E6%A0%8F%E6%89%8B%E5%86%8C:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E5%85%B3%E9%94%AE%E8%AF%8D%E5%8C%85%E6%8E%92%E5%90%8D%E2%80%90%E7%8E%AF%E7%90%83%E7%BB%8F%E6%B5%8E
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/HPD=hL
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/cu=oBk
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/_history?/142=43
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/757=64
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/18?65?ck
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/_history
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/549
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5?/879
+https://github.com/earlygland/mngtbz/wiki/2026%E7%A7%92%E6%87%82%E4%BA%86%E8%A7%A3:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%BB%A3%E5%81%9A%E6%8E%92%E5%90%8D%E2%80%90%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%B6%E7%94%B5
+https://github.com/earlygland/mngtbz/wiki/2027%E6%A0%B8%E5%BF%83%E7%99%BE%E7%A7%91:%E6%B3%9B%E7%9B%AE%E5%BD%95%E4%BB%A3%E5%8F%91%E4%B8%9A%E5%8A%A1%E6%8E%92%E5%90%8D%E2%80%90%E5%85%A8%E7%90%83%E8%B4%A2%E7%BB%8F?/HAy=DH
